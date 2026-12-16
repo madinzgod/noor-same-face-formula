@@ -1,35 +1,39 @@
-"""One formula, same face, iteration 5, finisher revision.
+"""One formula, same face, iteration 6.
 
-Staged v5 again dropped the three scenes and slot defaults;
-restoring them on top of v5's one-variable RETRY rule and 4:5
-crop lock makes this strictly stronger than the submitted v4:
-identity is locked in text, settings, crop and retry method.
+v5 locked identity in words, settings, crop and retry method,
+but its face was a feature list, not proportions, and its light
+had direction without shadow geometry. v6 adds measurable
+ratios (nose and mouth in eye-widths) and where the shadow
+must fall, so drift becomes checkable, not a matter of taste.
 """
 
 import os
 
-# 4:5 aspect locked in the style block -- a changing crop is a
-# silent identity variable, so it belongs with seed/reference.
+# Ratios sit inside the face block, shadow geometry inside the
+# light block. Revision: expression and wardrobe are the two
+# slots users abuse, so both get an invariant -- age/anchors
+# hold under any expression, wardrobe colours come from the
+# locked palette only.
 ENTRY = (
-    "PASTE verbatim; edit [slots] only: [SCENE=rainy bookshop], "
+    "PASTE verbatim, edit [slots]: [SCENE=rainy bookshop], "
     "Noor Haddad, 34, heart face, wide-set almond dark-brown "
     "eyes one eye-width apart, straight brows, scar right brow "
-    "tail, narrow upturned nose, full lower lip, mole left "
-    "cheek, widow's peak, black centre-part to shoulders, "
-    "olive skin, pores; matte dry-brush gouache, palette "
-    "ultramarine/ochre/terracotta/cream only, 3200K key "
-    "camera-left 45°, faint teal rim, low contrast, 4:5, "
-    "[POSE=3/4, eyes to viewer], [WARDROBE=ochre coat], "
-    "[CAMERA=50mm waist-up]. SCENES: 1 bookshop umbrella; 2 "
-    "night train, chin on hand; 3 rooftop dawn laughing -- "
-    "mole L, scar R, key L. NEVER: new face, filter, "
-    "gloss, extra people, text, bad hands. SWAP Noor = new "
-    "character, same series. LOCK seed + reference (identity "
-    "high); vary seed only with scene. CHECK mole L + scar R, "
-    "eyes, hairline, palette/key/rim, 5 fingers; any no = "
-    "reject, then RETRY one variable only, anchors fixed. "
-    "FIX drift -> mole+scar first; palette -> 4 colours; "
-    "gloss -> 'matte, no shine'."
+    "tail, narrow upturned nose one eye wide, full lower lip, "
+    "mouth 1.5 eyes wide, mole left cheek, widow's peak, "
+    "black centre-part, olive skin, pores; matte "
+    "dry-brush gouache, fine grain, soft edges, no outline, "
+    "palette ultramarine/ochre/terracotta/cream only, 3200K "
+    "key camera-left 45°, shadow right cheek, faint teal rim, "
+    "low contrast, 4:5, [POSE=3/4 to viewer], "
+    "[WARDROBE=ochre coat, palette only], [CAMERA=50mm "
+    "waist-up], age/anchors hold any expression. "
+    "SCENES 1 bookshop umbrella; 2 night train; 3 rooftop "
+    "dawn laughing -- mole L, scar R, key L. NEVER "
+    "new face/filter/gloss/people/text/bad hands. SWAP Noor = "
+    "new character, same series. LOCK seed + reference "
+    "(identity high). CHECK mole L + scar R, ratios, hairline, "
+    "palette/key/rim, 5 fingers; any no = reject, RETRY one "
+    "variable only. FIX drift -> mole+scar first; palette -> 4."
 )
 
 
