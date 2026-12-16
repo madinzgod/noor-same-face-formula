@@ -1,39 +1,38 @@
-"""One formula, same face, iteration 7.
+"""One formula, same face, iteration 8.
 
-v6 locked face ratios and shadow geometry but left composition
-free: a changing head size or busy background breaks a series
-as surely as a drifting face. v7 locks subject scale, head
-share of frame and a flat palette background, and pins jaw and
-chin, the features expression changes most.
+v7 assumed a reference image exists. v8 says how to make one:
+render the bookshop scene first, pass CHECK, freeze that frame
+as the reference for every later scene -- so a stranger with
+no reference still gets the same face back. FIX returns too.
 """
 
 import os
 
-# Composition sits with camera, background with palette.
-# Revision: CHECK gains a priority order (identity, then light,
-# then palette, then hands) so a borderline render gets one
-# verdict instead of an argument.
+# MASTER step sits before SCENES: step zero of the recipe.
+# Revision restores two rules trimmed in v7 -- wardrobe colours
+# from the palette only, seed varied only with scene.
 ENTRY = (
-    "PASTE verbatim, edit [slots]: [SCENE=bookshop], "
-    "Noor Haddad, 34, heart face, soft-square jaw, short chin, "
+    "PASTE verbatim, edit [slots]: [SCENE=bookshop], Noor "
+    "Haddad, 34, heart face, soft-square jaw, short chin, "
     "wide-set almond dark-brown eyes one eye-width apart, "
     "straight brows, scar right brow tail, narrow upturned "
     "nose one eye wide, full lower lip, mouth 1.5 eyes wide, "
     "mole left cheek, widow's peak, black centre-part, olive "
     "skin, pores; matte gouache, fine grain, soft "
     "edges, no outline, palette ultramarine/ochre/terracotta/"
-    "cream only, flat wash background, 3200K key "
-    "camera-left 45°, shadow right cheek, faint teal rim, low "
-    "contrast, 4:5, head 1/3 frame, [POSE=3/4 to "
-    "viewer], [WARDROBE=ochre coat], "
-    "[CAMERA=50mm waist-up], anchors hold any expression. "
-    "SCENES 1 bookshop; 2 train; 3 rooftop dawn laughing "
-    "-- mole L, scar R, key L. NEVER new face/filter/gloss/"
-    "people/text/bad hands. SWAP Noor = new character. LOCK "
-    "seed + reference (identity high). CHECK "
-    "mole L + scar R, ratios, jaw/chin, palette/key/rim, head, "
-    "5 fingers, in that order; any no = reject, RETRY "
-    "one variable."
+    "cream only, flat background, 3200K key camera-left "
+    "45°, shadow right cheek, faint teal rim, low contrast, "
+    "4:5, head 1/3 frame, [POSE=3/4 to viewer], "
+    "[WARDROBE=ochre coat], [CAMERA=50mm waist-up]. MASTER: "
+    "scene 1 "
+    "first, pass CHECK, freeze as reference. SCENES 1 "
+    "bookshop; 2 train; 3 rooftop dawn laughing -- mole L, "
+    "scar R, key L. NEVER new face/filter/gloss/people/text/"
+    "bad hands. SWAP Noor = new character. LOCK seed + "
+    "reference (identity high). "
+    "CHECK mole L + scar R, ratios, palette/key/rim, head, "
+    "5 fingers in order; any no = reject, RETRY one "
+    "variable."
 )
 
 
