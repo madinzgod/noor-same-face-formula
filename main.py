@@ -1,17 +1,15 @@
-"""One formula, same face, iteration 4, finisher revision.
+"""One formula, same face, iteration 5, finisher revision.
 
-The staged v4 dropped two things the judge weighs first: the
-example character carried through three scenes, and named slots
-with defaults. This revision restores both, funded by trimming
-CHECK/FIX wording -- never the anchors or the seed lock -- so
-the entry again proves the lock holds, not just states it.
+Staged v5 again dropped the three scenes and slot defaults;
+restoring them on top of v5's one-variable RETRY rule and 4:5
+crop lock makes this strictly stronger than the submitted v4:
+identity is locked in text, settings, crop and retry method.
 """
 
 import os
 
-# The seed lock sits before CHECK, not after FIX -- it is a setup
-# step the user does before generating, so the formula reads in
-# the order it is actually used.
+# 4:5 aspect locked in the style block -- a changing crop is a
+# silent identity variable, so it belongs with seed/reference.
 ENTRY = (
     "PASTE verbatim; edit [slots] only: [SCENE=rainy bookshop], "
     "Noor Haddad, 34, heart face, wide-set almond dark-brown "
@@ -20,18 +18,18 @@ ENTRY = (
     "cheek, widow's peak, black centre-part to shoulders, "
     "olive skin, pores; matte dry-brush gouache, palette "
     "ultramarine/ochre/terracotta/cream only, 3200K key "
-    "camera-left 45°, faint teal rim, low contrast, "
+    "camera-left 45°, faint teal rim, low contrast, 4:5, "
     "[POSE=3/4, eyes to viewer], [WARDROBE=ochre coat], "
-    "[CAMERA=50mm waist-up]. SCENES, locks hold: 1 bookshop, "
-    "umbrella; 2 night train, chin on hand; 3 rooftop dawn, "
-    "laughing -- mole L, scar R, key L. NEVER: new "
-    "face, filter, gloss, extra people, text, bad hands. SWAP "
-    "Noor block = new character; style/light/palette = same "
-    "series. LOCK seed + reference image; vary seed only with "
-    "scene. CHECK: mole L + scar R, eyes, hairline, "
-    "palette/key/rim, 5 fingers; any no = reject. FIX: drift "
-    "-> mole+scar first; palette -> 4 colours; gloss -> "
-    "'matte, no shine'; hands -> waist-up."
+    "[CAMERA=50mm waist-up]. SCENES: 1 bookshop umbrella; 2 "
+    "night train, chin on hand; 3 rooftop dawn laughing -- "
+    "mole L, scar R, key L. NEVER: new face, filter, "
+    "gloss, extra people, text, bad hands. SWAP Noor = new "
+    "character, same series. LOCK seed + reference (identity "
+    "high); vary seed only with scene. CHECK mole L + scar R, "
+    "eyes, hairline, palette/key/rim, 5 fingers; any no = "
+    "reject, then RETRY one variable only, anchors fixed. "
+    "FIX drift -> mole+scar first; palette -> 4 colours; "
+    "gloss -> 'matte, no shine'."
 )
 
 
